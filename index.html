@@ -297,6 +297,161 @@
       font-size: 0.8rem;
     }
 
+    /* ---------- Experience Cards (New) ---------- */
+    .experience-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+    .experience-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent-soft);
+    }
+    .exp-header {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .exp-icon {
+      width: 56px; height: 56px;
+      background: var(--accent-soft);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .exp-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .exp-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .exp-company {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .exp-bullets {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .exp-bullets li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+    .exp-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .doc-link:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ---------- Project Cards ---------- */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: var(--transition);
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent-soft);
+    }
+    .project-header {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .project-icon {
+      width: 48px; height: 48px;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .project-header h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .project-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .project-bullets {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .project-bullets li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .project-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+    .project-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* ---------- Education ---------- */
     .education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .education-card {
@@ -470,11 +625,17 @@
       .experience-timeline::before { left: 14px; }
       .experience-item { padding-left: 50px; }
       .experience-item::before { left: 5px; width: 16px; height: 16px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .exp-header, .project-header { flex-direction: column; gap: 10px; }
+      .exp-icon, .project-icon { width: 48px; height: 48px; }
     }
     @media (max-width: 480px) {
       .hero h1 { font-size: 2.2rem; }
       .section-title { font-size: 2rem; }
       .hero p.lead { font-size: 1.05rem; }
+      .exp-header, .project-header { gap: 8px; }
+      .exp-links, .project-links { flex-direction: column; }
+      .doc-link { text-align: center; justify-content: center; }
     }
   </style>
 </head>
@@ -597,46 +758,158 @@
       <div class="reveal">
         <h2 class="section-title">Experience</h2>
         <p class="section-subtitle">Industry exposure through research, case studies &amp; technical projects</p>
-        <div class="experience-timeline">
-          <div class="experience-item reveal">
-            <div class="date">2024 — Present</div>
-            <div class="role">Research Author</div>
-            <div class="company">IJSREM — International Journal of Scientific Research in Engineering &amp; Management</div>
-            <ul>
-              <li>Published research paper: "Financial Performance and Board Structure Valuation: A Study"</li>
-              <li>Analyzed correlation between board composition, governance metrics, and firm valuation</li>
-              <li>Applied statistical techniques to evaluate financial performance across multiple sectors</li>
-            </ul>
+
+        <!-- Research Publication -->
+        <div class="experience-card reveal">
+          <div class="exp-header">
+            <div class="exp-icon">📄</div>
+            <div>
+              <div class="exp-date">2024 — Present</div>
+              <h3 class="exp-role">Research Author</h3>
+              <p class="exp-company">IJSREM — International Journal of Scientific Research in Engineering &amp; Management</p>
+            </div>
           </div>
-          <div class="experience-item reveal" style="transition-delay:0.1s;">
-            <div class="date">2024</div>
-            <div class="role">Case Study Analyst — Google Search &amp; Gemini</div>
-            <div class="company">Industry Case Competition</div>
-            <ul>
-              <li>Developed AI Search Revenue Plan: monetization strategies for Google Search in the GenAI era</li>
-              <li>Created Search Marketing Plan for Gemini: GTM strategy, competitive positioning, user acquisition</li>
-              <li>Applied frameworks: TAM/SAM/SOM, pricing models, competitive intelligence</li>
-            </ul>
+          <ul class="exp-bullets">
+            <li>Published research paper: <strong>"Financial Performance and Board Structure Valuation: A Study"</strong></li>
+            <li>Analyzed correlation between board composition, governance metrics, and firm valuation</li>
+            <li>Applied statistical techniques to evaluate financial performance across multiple sectors</li>
+          </ul>
+          <div class="exp-links">
+            <a href="Indusrty Exposure/Research/Financial Performance and Board Structure Valuation A Study/1791967410771-0f79c1a1a2eb-IJSREM67956_co_10933.pdf" target="_blank" class="doc-link">📄 View Paper</a>
+            <a href="Indusrty Exposure/Research/Financial Performance and Board Structure Valuation A Study/1791896840589-c457591853c5-IJSREM67956_certificate.pdf" target="_blank" class="doc-link">🏆 View Certificate</a>
           </div>
-          <div class="experience-item reveal" style="transition-delay:0.2s;">
-            <div class="date">2024</div>
-            <div class="role">Technical Projects — SQL &amp; Data Analytics</div>
-            <div class="company">Self-Directed / Academic</div>
-            <ul>
-              <li><strong>Tata 1 MG Solution:</strong> SQL-based analysis of pharmaceutical retail operations, inventory optimization</li>
-              <li><strong>Reliance Retail Analysis:</strong> Sales performance analytics, customer segmentation, store-level KPIs</li>
-              <li>Complex queries: window functions, CTEs, joins, aggregations for business insights</li>
+        </div>
+
+        <!-- Case Studies -->
+        <h3 style="margin: 48px 0 24px; font-family: 'Playfair Display', serif; font-size: 1.5rem;">Case Studies</h3>
+        <div class="project-grid">
+          <div class="project-card reveal">
+            <div class="project-header">
+              <div class="project-icon">🔍</div>
+              <div>
+                <h4>Google Search &amp; Gemini — AI Search Revenue Plan</h4>
+                <p class="project-meta">Case Competition • 2024</p>
+              </div>
+            </div>
+            <ul class="project-bullets">
+              <li>Developed monetization strategies for Google Search in the GenAI era</li>
+              <li>Revenue modeling, pricing strategy, competitive response analysis</li>
             </ul>
+            <div class="project-links">
+              <a href="Indusrty Exposure/Case study/SAVING GOOGLE SEARCH BEFORE AI KILLS IT/Vanshita_Rattan_Question_1_AI_Search_Revenue_Plan.pdf" target="_blank" class="doc-link">📄 View Document</a>
+            </div>
           </div>
-          <div class="experience-item reveal" style="transition-delay:0.3s;">
-            <div class="date">2024</div>
-            <div class="role">Technical Projects — Generative &amp; Agentic AI</div>
-            <div class="company">Self-Directed / Academic</div>
-            <ul>
-              <li><strong>Adobe Firefly Market Entry:</strong> GTM strategy for GenAI creative tool, market sizing, competitive landscape</li>
-              <li><strong>Nyka Beauty Campaign:</strong> Agentic AI workflow for automated campaign generation &amp; optimization</li>
-              <li><strong>Flight Disruption Management:</strong> Agentic AI system for real-time rebooking, compensation, communication</li>
+
+          <div class="project-card reveal" style="transition-delay:0.1s;">
+            <div class="project-header">
+              <div class="project-icon">📈</div>
+              <div>
+                <h4>Google Search &amp; Gemini — Marketing Plan</h4>
+                <p class="project-meta">Case Competition • 2024</p>
+              </div>
+            </div>
+            <ul class="project-bullets">
+              <li>GTM strategy for Gemini: positioning, user acquisition, competitive intelligence</li>
+              <li>Applied frameworks: TAM/SAM/SOM, pricing models, launch roadmap</li>
             </ul>
+            <div class="project-links">
+              <a href="Indusrty Exposure/Case study/GOOGLE SEARCH & GEMINI MARKETING PLAN/Vanshita_Rattan_Question_2_Search_Marketing_Plan.pdf" target="_blank" class="doc-link">📄 View Document</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Projects: SQL & Data Analytics -->
+        <h3 style="margin: 48px 0 24px; font-family: 'Playfair Display', serif; font-size: 1.5rem;">Technical Projects — SQL &amp; Data Analytics</h3>
+        <div class="project-grid">
+          <div class="project-card reveal">
+            <div class="project-header">
+              <div class="project-icon">💊</div>
+              <div>
+                <h4>Tata 1 MG Solution</h4>
+                <p class="project-meta">SQL • Pharmaceutical Retail Analytics</p>
+              </div>
+            </div>
+            <ul class="project-bullets">
+              <li>SQL-based analysis of pharmaceutical retail operations</li>
+              <li>Inventory optimization, sales performance, window functions, CTEs</li>
+            </ul>
+            <div class="project-links">
+              <a href="technical Projects/SQL/Tata 1 MG solution.docx" target="_blank" class="doc-link">📄 View Document (.docx)</a>
+            </div>
+          </div>
+
+          <div class="project-card reveal" style="transition-delay:0.1s;">
+            <div class="project-header">
+              <div class="project-icon">🛍️</div>
+              <div>
+                <h4>Reliance Retail Analysis</h4>
+                <p class="project-meta">SQL • Retail Sales Analytics</p>
+              </div>
+            </div>
+            <ul class="project-bullets">
+              <li>Sales performance analytics, customer segmentation, store-level KPIs</li>
+              <li>Complex queries: joins, aggregations, business insights generation</li>
+            </ul>
+            <div class="project-links">
+              <a href="technical Projects/SQL/Reliance_Retail_Analysis.docx" target="_blank" class="doc-link">📄 View Document (.docx)</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Projects: Gen AI & Agentic AI -->
+        <h3 style="margin: 48px 0 24px; font-family: 'Playfair Display', serif; font-size: 1.5rem;">Technical Projects — Gen AI &amp; Agentic AI</h3>
+        <div class="project-grid">
+          <div class="project-card reveal">
+            <div class="project-header">
+              <div class="project-icon">🎨</div>
+              <div>
+                <h4>Adobe Firefly Market Entry</h4>
+                <p class="project-meta">Gen AI • GTM Strategy &amp; Market Sizing</p>
+              </div>
+            </div>
+            <ul class="project-bullets">
+              <li>Go-to-market strategy for GenAI creative tool</li>
+              <li>Market sizing, competitive landscape, launch planning</li>
+            </ul>
+            <div class="project-links">
+              <a href="technical Projects/Gen Ai/Adobe Firefly market entry.xlsx" target="_blank" class="doc-link">📊 View Workbook (.xlsx)</a>
+            </div>
+          </div>
+
+          <div class="project-card reveal" style="transition-delay:0.1s;">
+            <div class="project-header">
+              <div class="project-icon">💄</div>
+              <div>
+                <h4>Nyka Beauty Campaign</h4>
+                <p class="project-meta">Agentic AI • Campaign Automation</p>
+              </div>
+            </div>
+            <ul class="project-bullets">
+              <li>Agentic AI workflow for automated campaign generation &amp; optimization</li>
+              <li>Multi-agent system for content creation, targeting, performance tracking</li>
+            </ul>
+            <div class="project-links">
+              <a href="technical Projects/Agentic Ai/Nyka Beauty Campaign/NykaBeautyCampaign.pdf" target="_blank" class="doc-link">📄 View Document (.pdf)</a>
+              <a href="technical Projects/Agentic Ai/Nyka Beauty Campaign/NykaBeautyCampaign.xlsx" target="_blank" class="doc-link">📊 View Workbook (.xlsx)</a>
+            </div>
+          </div>
+
+          <div class="project-card reveal" style="transition-delay:0.2s;">
+            <div class="project-header">
+              <div class="project-icon">✈️</div>
+              <div>
+                <h4>Flight Disruption Management</h4>
+                <p class="project-meta">Agentic AI • Real-time Operations</p>
+              </div>
+            </div>
+            <ul class="project-bullets">
+              <li>Agentic AI system for real-time rebooking, compensation, communication</li>
+              <li>Automated passenger notification, alternative routing, compliance</li>
+            </ul>
+            <div class="project-links">
+              <a href="technical Projects/Agentic Ai/Flight Disruption/FlightDisruption.docx" target="_blank" class="doc-link">📄 View Document (.docx)</a>
+              <a href="technical Projects/Agentic Ai/Flight Disruption/FlightDisruption.xlsx" target="_blank" class="doc-link">📊 View Workbook (.xlsx)</a>
+            </div>
           </div>
         </div>
       </div>
@@ -652,15 +925,15 @@
           <div class="education-card reveal">
             <div class="icon">🎓</div>
             <div class="degree">MBA — Business Analytics</div>
-            <div class="institution">Pursuing (2023 — 2025)</div>
-            <div class="year">Specialization: Business Analytics &amp; Data Science</div>
-            <div class="details">Core: Predictive Analytics, Machine Learning for Business, Data Visualization, Financial Modeling, Operations Research, Marketing Analytics, Capstone Project</div>
+            <div class="institution">Lovely Professional University</div>
+            <div class="year">2026 — Present</div>
+            <div class="details">Specialization: Business Analytics &amp; Data Science<br>Core: Predictive Analytics, Machine Learning for Business, Data Visualization, Financial Modeling, Operations Research, Marketing Analytics, Capstone Project</div>
           </div>
           <div class="education-card reveal" style="transition-delay:0.1s;">
             <div class="icon">📚</div>
             <div class="degree">B.Com (Bachelor of Commerce)</div>
-            <div class="institution">Completed</div>
-            <div class="year">Graduated</div>
+            <div class="institution">Guru Nanak Dev University</div>
+            <div class="year">2021 — 2024</div>
             <div class="details">Core: Financial Accounting, Cost &amp; Management Accounting, Business Statistics, Economics, Business Law, Taxation, Auditing, Financial Management — Foundation for analytical finance career</div>
           </div>
         </div>
