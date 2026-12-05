@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vanshita Rattan | Business Analyst & Product Management</title>
-  <meta name="description" content="Professional portfolio of Vanshita Rattan — Business Analyst, Product Management & Data Analytics enthusiast." />
+  <meta name="description" content="Professional portfolio of Vanshita Rattan — Business Analyst, Product Management & Data Analytics enthusiast. B.Com graduate pursuing MBA Business Analytics." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -123,10 +123,12 @@
     }
     .hero h1 .accent { color: var(--accent); }
     .hero p.lead {
-      font-size: 1.15rem;
+      font-size: 1.35rem;
+      font-weight: 400;
       color: var(--muted);
       margin-bottom: 30px;
-      max-width: 480px;
+      max-width: 520px;
+      line-height: 1.7;
     }
     .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn-primary {
@@ -181,6 +183,167 @@
     .stat { }
     .stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--accent); }
     .stat .lbl { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+
+    /* ---------- Capabilities ---------- */
+    .capabilities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .capability-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .capability-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent-soft);
+    }
+    .capability-card .icon {
+      width: 56px; height: 56px;
+      background: var(--accent-soft);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .capability-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .capability-card ul { list-style: none; }
+    .capability-card li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .capability-card li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .capability-card li:last-child { margin-bottom: 0; }
+
+    /* ---------- Experience ---------- */
+    .experience-timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .experience-timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--border));
+    }
+    .experience-item {
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 40px;
+    }
+    .experience-item:last-child { margin-bottom: 0; }
+    .experience-item::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 4px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .experience-item .date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .experience-item .role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .experience-item .company {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .experience-item ul { list-style: none; }
+    .experience-item li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .experience-item li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* ---------- Education ---------- */
+    .education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .education-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .education-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent-soft);
+    }
+    .education-card .icon {
+      width: 64px; height: 64px;
+      background: var(--accent-soft);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem;
+      color: var(--accent);
+      margin: 0 auto 18px;
+    }
+    .education-card .degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .education-card .institution {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .education-card .year {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .education-card .details {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
 
     /* ---------- Certifications ---------- */
     .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
@@ -297,16 +460,21 @@
     @media (max-width: 900px) {
       .hero .container, .about-grid, .contact-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 2.8rem; }
+      .hero p.lead { font-size: 1.15rem; }
       .hero-image img { max-width: 330px; margin: 0 auto; }
       .nav-links { display: none; }
       .mobile-toggle { display: block; }
       .section { padding: 70px 0; }
       .hero { min-height: auto; padding: 120px 0 80px; }
       .contact-item .value { word-break: break-word; }
+      .experience-timeline::before { left: 14px; }
+      .experience-item { padding-left: 50px; }
+      .experience-item::before { left: 5px; width: 16px; height: 16px; }
     }
     @media (max-width: 480px) {
       .hero h1 { font-size: 2.2rem; }
       .section-title { font-size: 2rem; }
+      .hero p.lead { font-size: 1.05rem; }
     }
   </style>
 </head>
@@ -314,10 +482,13 @@
 
   <nav id="navbar">
     <div class="container">
-      <a href="#" class="logo">V<span>R</span></a>
+      <a href="#" class="logo">V</a>
       <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
         <a href="#certifications">Certifications</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -342,7 +513,7 @@
         <p class="lead">Aspiring Business Analyst &amp; Product Management professional focused on data-driven decision making, go-to-market strategy, and stakeholder communication.</p>
         <div class="hero-buttons">
           <a href="#contact" class="btn-primary">Contact Me</a>
-          <a href="#certifications" class="btn-outline">View Certifications</a>
+          <a href="#capabilities" class="btn-outline">View Capabilities</a>
         </div>
       </div>
     </div>
@@ -353,8 +524,8 @@
       <div class="about-grid">
         <div class="reveal">
           <h2>About Me</h2>
-          <p>I'm a business analyst and product management enthusiast with a strong foundation in data analytics, relational databases, and go-to-market planning. I enjoy translating raw data into clear insights and working with stakeholders to deliver products that users love.</p>
-          <p>Certified through LinkedIn Learning in Data Analytics, Excel for Business Analysts, Product Management, and Generative AI, I'm constantly upskilling to stay at the intersection of business, technology, and design.</p>
+          <p>I'm a <strong>B.Com graduate</strong> currently <strong>pursuing MBA in Business Analytics</strong>, with a strong foundation in data analytics, relational databases, financial systems, and go-to-market planning. My academic journey bridges commerce fundamentals with advanced analytical techniques.</p>
+          <p>Certified through LinkedIn Learning in Data Analytics, Excel for Business Analysts, Product Management, Generative AI, and Financial Performance measurement, I'm constantly upskilling to stay at the intersection of business, technology, and finance.</p>
           <div class="stat-row">
             <div class="stat"><div class="num">14+</div><div class="lbl">Certifications</div></div>
             <div class="stat"><div class="num">3</div><div class="lbl">Core Focus Areas</div></div>
@@ -362,14 +533,136 @@
           </div>
         </div>
         <div class="reveal" style="transition-delay:0.2s;">
-          <ul class="cert-grid">
+          <ul class="skills-grid" style="grid-template-columns: repeat(2, 1fr);">
             <li class="skill-item"><span class="icon">📊</span><div class="name">Data Analytics</div></li>
             <li class="skill-item"><span class="icon">📈</span><div class="name">Product Management</div></li>
             <li class="skill-item"><span class="icon">🗄️</span><div class="name">Relational Databases</div></li>
             <li class="skill-item"><span class="icon">📗</span><div class="name">Excel for Business</div></li>
             <li class="skill-item"><span class="icon">🤖</span><div class="name">Generative AI</div></li>
+            <li class="skill-item"><span class="icon">💰</span><div class="name">Financial Analysis</div></li>
             <li class="skill-item"><span class="icon">🤝</span><div class="name">Stakeholder Communication</div></li>
+            <li class="skill-item"><span class="icon">📦</span><div class="name">GTM Strategy</div></li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Capabilities</h2>
+        <p class="section-subtitle">Core competency areas where I deliver measurable impact</p>
+        <div class="capabilities-grid">
+          <div class="capability-card reveal">
+            <div class="icon">📊</div>
+            <h3>Analytics</h3>
+            <ul>
+              <li>Data cleaning, transformation &amp; exploratory analysis using Excel &amp; SQL</li>
+              <li>Building dashboards &amp; visualizations for KPI tracking and business insights</li>
+              <li>Statistical analysis &amp; hypothesis testing for data-driven decisions</li>
+              <li>Predictive modeling basics &amp; trend forecasting</li>
+              <li>Automating repetitive analytical workflows</li>
+            </ul>
+          </div>
+          <div class="capability-card reveal" style="transition-delay:0.1s;">
+            <div class="icon">💰</div>
+            <h3>Finance Systems</h3>
+            <ul>
+              <li>Financial statement analysis &amp; ratio analysis (profitability, liquidity, solvency)</li>
+              <li>Valuation methodologies: DCF, comparable company analysis, precedent transactions</li>
+              <li>Board structure &amp; governance impact on firm valuation (published research)</li>
+              <li>Budgeting, forecasting &amp; variance analysis</li>
+              <li>KPI design for financial performance measurement</li>
+            </ul>
+          </div>
+          <div class="capability-card reveal" style="transition-delay:0.2s;">
+            <div class="icon">⚡</div>
+            <h3>Productivity</h3>
+            <ul>
+              <li>Go-to-market strategy: market sizing, segmentation, launch planning</li>
+              <li>Product lifecycle management: discovery, prioritization, delivery, iteration</li>
+              <li>Stakeholder alignment &amp; communication frameworks (RACI, OKRs)</li>
+              <li>Process optimization using critical thinking &amp; structured problem solving</li>
+              <li>Generative AI integration for workflow automation &amp; content generation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="experience">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">Industry exposure through research, case studies &amp; technical projects</p>
+        <div class="experience-timeline">
+          <div class="experience-item reveal">
+            <div class="date">2024 — Present</div>
+            <div class="role">Research Author</div>
+            <div class="company">IJSREM — International Journal of Scientific Research in Engineering &amp; Management</div>
+            <ul>
+              <li>Published research paper: "Financial Performance and Board Structure Valuation: A Study"</li>
+              <li>Analyzed correlation between board composition, governance metrics, and firm valuation</li>
+              <li>Applied statistical techniques to evaluate financial performance across multiple sectors</li>
+            </ul>
+          </div>
+          <div class="experience-item reveal" style="transition-delay:0.1s;">
+            <div class="date">2024</div>
+            <div class="role">Case Study Analyst — Google Search &amp; Gemini</div>
+            <div class="company">Industry Case Competition</div>
+            <ul>
+              <li>Developed AI Search Revenue Plan: monetization strategies for Google Search in the GenAI era</li>
+              <li>Created Search Marketing Plan for Gemini: GTM strategy, competitive positioning, user acquisition</li>
+              <li>Applied frameworks: TAM/SAM/SOM, pricing models, competitive intelligence</li>
+            </ul>
+          </div>
+          <div class="experience-item reveal" style="transition-delay:0.2s;">
+            <div class="date">2024</div>
+            <div class="role">Technical Projects — SQL &amp; Data Analytics</div>
+            <div class="company">Self-Directed / Academic</div>
+            <ul>
+              <li><strong>Tata 1 MG Solution:</strong> SQL-based analysis of pharmaceutical retail operations, inventory optimization</li>
+              <li><strong>Reliance Retail Analysis:</strong> Sales performance analytics, customer segmentation, store-level KPIs</li>
+              <li>Complex queries: window functions, CTEs, joins, aggregations for business insights</li>
+            </ul>
+          </div>
+          <div class="experience-item reveal" style="transition-delay:0.3s;">
+            <div class="date">2024</div>
+            <div class="role">Technical Projects — Generative &amp; Agentic AI</div>
+            <div class="company">Self-Directed / Academic</div>
+            <ul>
+              <li><strong>Adobe Firefly Market Entry:</strong> GTM strategy for GenAI creative tool, market sizing, competitive landscape</li>
+              <li><strong>Nyka Beauty Campaign:</strong> Agentic AI workflow for automated campaign generation &amp; optimization</li>
+              <li><strong>Flight Disruption Management:</strong> Agentic AI system for real-time rebooking, compensation, communication</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">Academic foundation blending commerce, analytics &amp; management</p>
+        <div class="education-grid">
+          <div class="education-card reveal">
+            <div class="icon">🎓</div>
+            <div class="degree">MBA — Business Analytics</div>
+            <div class="institution">Pursuing (2023 — 2025)</div>
+            <div class="year">Specialization: Business Analytics &amp; Data Science</div>
+            <div class="details">Core: Predictive Analytics, Machine Learning for Business, Data Visualization, Financial Modeling, Operations Research, Marketing Analytics, Capstone Project</div>
+          </div>
+          <div class="education-card reveal" style="transition-delay:0.1s;">
+            <div class="icon">📚</div>
+            <div class="degree">B.Com (Bachelor of Commerce)</div>
+            <div class="institution">Completed</div>
+            <div class="year">Graduated</div>
+            <div class="details">Core: Financial Accounting, Cost &amp; Management Accounting, Business Statistics, Economics, Business Law, Taxation, Auditing, Financial Management — Foundation for analytical finance career</div>
+          </div>
         </div>
       </div>
     </div>
@@ -526,10 +819,13 @@
           <div class="skill-item"><span class="icon">📣</span><div class="name">Product Marketing</div></div>
           <div class="skill-item"><span class="icon">🤖</span><div class="name">Generative AI</div></div>
           <div class="skill-item"><span class="icon">🤝</span><div class="name">Stakeholder Mgmt</div></div>
-          <div class="skill-item"><span class="icon">📈</span><div class="name">KPIs & Metrics</div></div>
+          <div class="skill-item"><span class="icon">📈</span><div class="name">KPIs &amp; Metrics</div></div>
           <div class="skill-item"><span class="icon">🧠</span><div class="name">Critical Thinking</div></div>
           <div class="skill-item"><span class="icon">🧩</span><div class="name">Problem Solving</div></div>
           <div class="skill-item"><span class="icon">✍️</span><div class="name">Business Writing</div></div>
+          <div class="skill-item"><span class="icon">💰</span><div class="name">Financial Modeling</div></div>
+          <div class="skill-item"><span class="icon">📊</span><div class="name">Valuation Analysis</div></div>
+          <div class="skill-item"><span class="icon">🔬</span><div class="name">Research Methodology</div></div>
         </div>
       </div>
     </div>
